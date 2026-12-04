@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis · Tenis CV</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <a class="back" href="/">← Análisis</a><span class="dot"></span><h1 id="title">…</h1>
+  </header>
+
+  <section id="progress" class="card hidden">
+    <h2 id="stage">…</h2>
+    <div class="bar"><div id="bar" style="width:0"></div></div>
+    <p id="jobErr" class="error" role="alert"></p>
+  </section>
+
+  <section id="calib" class="card hidden">
+    <h2>Calibrar la cancha</h2>
+    <p class="hint" id="calibHint"></p>
+    <div class="calib"><img id="frame" alt="Frame del video"><canvas id="calibCanvas"></canvas></div>
+    <div class="row" style="margin-top:12px">
+      <label class="toggles" style="margin:0"><label><input type="checkbox" id="lefty">Zurdo</label></label>
+      <button class="ghost" id="calibReset">Borrar puntos</button>
+      <button class="ghost" id="calibSkip">Seguir sin calibrar</button>
+      <button id="calibSave" disabled>Guardar calibración</button>
+    </div>
+    <p id="calibErr" class="error" role="alert"></p>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="grid">
+      <div>
+        <div class="stage" id="stage2"><video id="video" controls playsinline preload="metadata"></video><canvas id="overlay"></canvas></div>
+        <div class="toggles">
+          <label><input type="checkbox" id="tTrail" checked>Trayectoria</label>
+          <label><input type="checkbox" id="tPose" checked>Esqueleto</label>
+          <label><input type="checkbox" id="tBox">Caja del jugador</label>
+          <label><input type="checkbox" id="tHits" checked>Golpes</label>
+          <button class="ghost" id="recalib" style="padding:7px 12px;font-size:13px">Recalibrar cancha</button>
+        </div>
+      </div>
+      <aside>
+        <section class="card">
+          <h2>Jugador del lado de la cámara</h2>
+          <div class="tiles">
+            <div class="tile"><div class="k">Golpes</div><div class="v" id="sHits">–</div></div>
+            <div class="tile"><div class="k">Peloteos</div><div class="v" id="sRallies">–</div></div>
+            <div class="tile wide">
+              <div class="k">Drive · Revés</div><div class="v" id="sSides">–</div>
+              <div class="split"><div class="fh" id="splitFh"></div><div class="bh" id="splitBh"></div></div>
+            </div>
+            <div class="tile"><div class="k">Vel. media <span title="Estimada: del golpe a la devolución, con la cancha calibrada">est.</span></div><div class="v" id="sAvg">–</div></div>
+            <div class="tile"><div class="k">Vel. máx <span>est.</span></div><div class="v" id="sMax">–</div></div>
+            <div class="tile wide"><div class="k">Peloteo más largo</div><div class="v" id="sLong">–</div></div>
+          </div>
+          <p class="hint" id="speedHint"></p>
+        </section>
+        <section class="card">
+          <h2>Golpes</h2>
+          <ul class="hits" id="hits"></ul>
+        </section>
+      </aside>
+    </div>
+  </section>
+</main>
+<script src="/static/key.js"></script>
+<script src="/static/job.js"></script>
+</body>
+</html>
